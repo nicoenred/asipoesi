@@ -1,4 +1,4 @@
-let versos = ["que verso te habrá tocado", "será este el primero", "quien sabe verdaderdamente", "las cosas que empiezan" ];
+let versos;
 let posY;
 let item;
 let inp;
@@ -6,11 +6,15 @@ let sel;
 let resetLienzo;
 let barajar;
 
+function preload() {
+  versos = loadJSON('versos.json');
+}
+
 function setup() {
-  createCanvas(1200, 1200);
+  createCanvas(420, 1200);
   background(254, 182, 255);
   posY = 170;
-
+  drawStaticText();
   inp = createInput("");
   inp.position(10, 50);
   inp.size(200, 20);
@@ -37,14 +41,17 @@ function setup() {
   barajar = createButton("barajar");
   barajar.position(10, 110);
   barajar.mousePressed(jugar);
-  
-  text("Hacé tu pregunta en el cuadro de abajo:", 10, 40);
-  text("Para la respuesta necesito", 10, 95);
-  text("verso/s", 227, 95);
 }
 
 function draw(){
+  
+}
+
+function drawStaticText() {
   textSize(12);
+  text("Hacé tu pregunta en el cuadro de abajo:", 10, 40);
+  text("Para la respuesta necesito", 10, 95);
+  text("verso/s", 227, 95);
 }
 
 function jugar(){
@@ -64,13 +71,15 @@ function refrescar() {
   sel.selected("0");
   posY = 170;
   background(254, 182, 255);
+  drawStaticText();
 }
 
 function getVerso() {
-  let r = int(random(0, versos.length));
-  let verso = versos[r];
+  let r = int(random(0, versos.versos.length));
+  let verso = versos.versos[r];
   textSize(14);
   text(verso, 12, posY);
   posY = posY + 20;
 }
+
 
