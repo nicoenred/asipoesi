@@ -8,20 +8,8 @@ let barajar;
 
 function setup() {
   createCanvas(1200, 1200);
-  posY = 170;
-  tablero();
-}
-
-function draw(){
   background(254, 182, 255);
-  tablero();
-}
-
-function tablero() {
-  textSize(12);
-  text("Hacé tu pregunta en el cuadro de abajo:", 10, 40);
-  text("Para la respuesta necesito", 10, 95);
-  text("verso/s", 227, 95);
+  posY = 170;
 
   inp = createInput("");
   inp.position(10, 50);
@@ -49,6 +37,14 @@ function tablero() {
   barajar = createButton("barajar");
   barajar.position(10, 110);
   barajar.mousePressed(jugar);
+  
+  text("Hacé tu pregunta en el cuadro de abajo:", 10, 40);
+  text("Para la respuesta necesito", 10, 95);
+  text("verso/s", 227, 95);
+}
+
+function draw(){
+  textSize(12);
 }
 
 function jugar(){
@@ -67,6 +63,7 @@ function refrescar() {
   inp.value("");
   sel.selected("0");
   posY = 170;
+  background(254, 182, 255);
 }
 
 function getVerso() {
@@ -76,3 +73,4 @@ function getVerso() {
   text(verso, 12, posY);
   posY = posY + 20;
 }
+
