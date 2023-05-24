@@ -5,17 +5,13 @@ let inp;
 let sel;
 let resetLienzo;
 let barajar;
-let font;
-  
-
 
 function preload() {
   versos = loadJSON('versos.json');
-  font = loadFont('ruta/a/tu/fuente.ttf');
 }
 
 function setup() {
-  createCanvas(420, 1200);
+  createCanvas(280, 600);
   
   background(248, 168, 197);
   
