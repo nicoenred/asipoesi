@@ -11,38 +11,31 @@ function preload() {
 }
 
 function setup() {
-  createCanvas(280, 600);
+  let canvas = createCanvas(480, 600);
+  canvas.parent('block');
   
   background(248, 168, 197);
   
   posY = 170;
   drawStaticText();
+  
   inp = createInput("");
-  inp.position(10, 50);
-  inp.size(200, 20);
+  inp.parent('controls');
 
   sel = createSelect();
-  sel.position(155, 82);
-  sel.option("0", 0);
-  sel.option("1", 1);
-  sel.option("2", 2);
-  sel.option("3", 3);
-  sel.option("4", 4);
-  sel.option("5", 5);
-  sel.option("6", 6);
-  sel.option("7", 7);
-  sel.option("8", 8);
-  sel.option("9", 9);
-  sel.option("10", 10);
+  sel.parent('controls');
+  for (let i = 0; i <= 10; i++) {
+    sel.option(i.toString(), i);
+  }
   sel.option("infinitos", Infinity);
 
   resetLienzo = createButton("volver a intentar");
-  resetLienzo.position(70, 110);
   resetLienzo.mousePressed(refrescar);
+  resetLienzo.parent('controls');
 
   barajar = createButton("barajar");
-  barajar.position(10, 110);
   barajar.mousePressed(jugar);
+  barajar.parent('controls');
 }
 
 function draw(){
