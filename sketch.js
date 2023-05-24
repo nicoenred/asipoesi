@@ -12,7 +12,9 @@ function preload() {
 
 function setup() {
   createCanvas(420, 1200);
-  background(254, 182, 255);
+  
+  background(248, 168, 197);
+  
   posY = 170;
   drawStaticText();
   inp = createInput("");
