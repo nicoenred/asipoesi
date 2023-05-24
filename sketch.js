@@ -18,24 +18,24 @@ function setup() {
   
   posY = 170;
   drawStaticText();
-  
   inp = createInput("");
-  inp.parent('controls');
+  inp.position(10, 50);
+  inp.size(200, 20);
 
   sel = createSelect();
-  sel.parent('controls');
+  sel.position(155, 82);
   for (let i = 0; i <= 10; i++) {
     sel.option(i.toString(), i);
   }
   sel.option("infinitos", Infinity);
 
   resetLienzo = createButton("volver a intentar");
+  resetLienzo.position(70, 110);
   resetLienzo.mousePressed(refrescar);
-  resetLienzo.parent('controls');
 
   barajar = createButton("barajar");
+  barajar.position(10, 110);
   barajar.mousePressed(jugar);
-  barajar.parent('controls');
 }
 
 function draw(){
@@ -65,7 +65,7 @@ function refrescar() {
   inp.value("");
   sel.selected("0");
   posY = 170;
-  background(254, 182, 255);
+  background(random(200,260), random(150,200), random(255));
   drawStaticText();
 }
 
