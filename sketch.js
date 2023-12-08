@@ -24,16 +24,16 @@ function setup() {
 
   sel = createSelect();
   sel.position(155, 82);
-  for (let i = 0; i <= 10; i++) {
+  for (let i = 1; i <= 10; i++) {
     sel.option(i.toString(), i);
   }
   sel.option("infinitos", Infinity);
 
-  resetLienzo = createButton("volver a intentar");
+  resetLienzo = createButton("Refrescar");
   resetLienzo.position(70, 110);
   resetLienzo.mousePressed(refrescar);
 
-  barajar = createButton("barajar");
+  barajar = createButton("Mostrar");
   barajar.position(10, 110);
   barajar.mousePressed(jugar);
 }
